@@ -1,6 +1,6 @@
 # Caro 20x20 — Rust + Bevy (0.20)
 
-A 20x20 Caro (Gomoku) game built with Rust and Bevy 0.20, structured around a modular architecture that cleanly separates **pure core logic (`core`)** from the **rendering/ECS layer (`game`)**.
+A 20x20 Caro (Gomoku) game built with Rust and Bevy.
 
 ## Run & Test
 ```sh
