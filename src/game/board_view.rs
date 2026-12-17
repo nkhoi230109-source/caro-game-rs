@@ -211,20 +211,6 @@ fn spawn_scene(
         ));
     }
 
-    // Chấm định vị (star points) giúp canh hướng trên bàn cờ lớn
-    let dot_mesh = meshes.add(Circle::new(3.0));
-    let dot_mat = materials.add(ColorMaterial::from_color(Color::srgba(
-        0.35, 0.25, 0.15, 0.55,
-    )));
-    for &(row, col) in &[(3, 3), (3, 16), (16, 3), (16, 16), (9, 9), (10, 10)] {
-        let pos = cell_to_world(CellCoord::new(row, col));
-        commands.spawn((
-            Mesh2d(dot_mesh.clone()),
-            MeshMaterial2d(dot_mat.clone()),
-            Transform::from_xyz(pos.x, pos.y, -0.5),
-        ));
-    }
-
     // Tọa độ cột A–T và hàng 1–20
     for col in 0..BOARD_SIZE {
         let letter = (b'A' + col as u8) as char;
