@@ -1,4 +1,4 @@
-# Caro 20x20 — Rust + Bevy (0.20)
+# Caro 20x20 — Rust + Bevy
 
 A 20x20 Caro (Gomoku) game built with Rust and Bevy.
 
