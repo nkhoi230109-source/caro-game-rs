@@ -1,41 +1,41 @@
 # Caro 20x20 — Rust + Bevy (0.20)
 
-Game cờ Caro 20x20 viết bằng Rust + Bevy 0.20 theo kiến trúc module tách biệt hoàn toàn **logic lõi (`core`)** và **tầng hiển thị/ECS (`game`)**.
+A 20x20 Caro (Gomoku) game built with Rust and Bevy 0.20, structured around a modular architecture that cleanly separates **pure core logic (`core`)** from the **rendering/ECS layer (`game`)**.
 
-## Chạy game & test
+## Run & Test
 ```sh
-cargo test   # Chạy unit test cho bàn cờ và AI Bot
-cargo run    # Mở game (lần đầu compile Bevy sẽ mất ít phút)
+cargo test   # Run unit tests for the board and AI bot
+cargo run    # Launch the game (initial Bevy compilation takes a few minutes)
 ```
 
-## Tính năng
-- **Menu chính**: chọn `2 Người chơi` hoặc `Đấu với Bot`; với Bot có thể chọn độ khó `Dễ / Trung bình / Khó` và phe `X (đi trước) / O (đi sau)`. Có màn hình Hướng dẫn và nút Thoát game.
-- **Trong ván**:
-  - HUD hiển thị cấu hình ván, lượt đi hiện tại (kèm trạng thái Bot đang nghĩ), số nước đi và tọa độ nước cuối.
-  - Nút **Hoàn tác (U / Ctrl+Z)** tự động bật/tắt theo lịch sử nước đi và số lượt còn lại; mỗi người chơi có **3 lần Hoàn tác** ở chế độ 2 người, còn chế độ Bot người chơi có **3 lần** (Hoàn tác sẽ lùi cả nước của Bot để bạn đánh lại).
-  - Nút **Chơi lại (R)** giữ nguyên cấu hình; **Menu (Esc)** quay về Menu chính.
-  - Bàn cờ 20x20 có tọa độ cột `A–T`, hàng `1–20`; đánh dấu ô đang rê chuột (kèm quân mờ xem trước), ô nước đi cuối và đường thắng nổi bật khi kết thúc.
-- **Luật chơi**: giữ nguyên luật thắng 5 quân liên tiếp theo hàng ngang, dọc hoặc chéo.
-- **AI Bot**: 3 mức độ (tìm kiếm trước 1 / 2 / 4 nước), ưu tiên thắng/chặn ngay, sắp xếp nước đi và cắt tỉa Alpha-Beta; bàn cờ dùng bộ đếm lân cận để sinh ô ứng viên nhanh.
+## Features
+- **Main Menu**: Choose `2 Players` (local) or `vs Bot`; against the Bot, select difficulty (`Easy / Medium / Hard`) and side (`X (First) / O (Second)`). Includes a `How to Play` modal and an `Exit` button.
+- **In-Game**:
+  - HUD displays the match setup, active turn (including Bot thinking status), move count, and last move coordinates.
+  - **Undo (`U` / `Ctrl+Z`)** automatically enables or disables based on move history and remaining undos: each player gets **3 undos** in 2-player mode, while in Bot mode the human player gets **3 undos** (undoing steps back to the player's turn).
+  - **Restart (`R`)** starts a new match with the current settings; **Menu (`Esc`)** returns to the main menu.
+  - 20x20 board with column labels `A–T` and row labels `1–20`; highlights the hovered cell (with a translucent preview piece), last move cell, and winning line upon completion.
+- **Rules**: Five in a row horizontally, vertically, or diagonally wins.
+- **AI Bot**: Three difficulty levels (1 / 2 / 4 ply lookahead) with immediate win/block detection, move ordering, and alpha-beta pruning, backed by a neighbor counter for fast candidate move generation.
 
-## Điều khiển
-- **Chuột trái**: Đặt quân X/O vào ô trống.
-- **`R`**: Chơi lại ván mới ở cấu hình hiện tại.
-- **`U` / `Ctrl+Z`**: Hoàn tác nước đi (trong ván hoặc ngay sau khi ván kết thúc, tối đa 3 lần theo cấu hình).
-- **`Esc`**: Quay về Menu chính (hoặc đóng hộp Hướng dẫn khi đang mở).
+## Controls
+- **Left Click**: Place an X/O piece on an empty cell.
+- **`R`**: Restart the match with the current configuration.
+- **`U` / `Ctrl+Z`**: Undo a move (during play or right after a match ends, up to 3 times per configuration).
+- **`Esc`**: Return to the main menu (or close the How to Play dialog when open).
 
-## Cấu trúc module
+## Project Structure
 ```text
 src/
-├── main.rs               # Khởi tạo cửa sổ và đăng ký các Bevy Plugin
-├── core/                 # Logic thuần Rust (không phụ thuộc Bevy, dễ test & mở rộng)
+├── main.rs               # Window setup and Bevy plugin registration
+├── core/                 # Pure Rust game logic (no Bevy dependency; easy to test & extend)
 │   ├── types.rs          # BOARD_SIZE (20), WIN_LENGTH (5), Player, GameMode, Difficulty, GameConfig, WinLine, coord_label
-│   ├── board.rs          # Quản lý ô cờ, đặt/hoàn tác quân, kiểm tra thắng 4 hướng, lọc ô ứng viên bằng bộ đếm lân cận
-│   └── bot.rs            # AI Bot theo độ khó (thắng/chặn ngay + Alpha-Beta + heuristic)
-└── game/                 # Tầng Bevy ECS chia theo Plugin độc lập
-    ├── mod.rs            # AppState (Menu / Playing / GameOver), ActiveGame, lịch sử nước đi, Messages, GameUpdateSet
-    ├── board_view.rs     # Vẽ lưới 20x20, tọa độ A–T/1–20, quân X/O, hover/ghost, nước cuối, đường thắng
-    ├── input.rs          # Chuyển tọa độ chuột -> ô cờ, phím tắt R / U / Ctrl+Z / Esc
-    ├── bot_system.rs     # Điều phối lượt đánh của Bot theo độ khó với delay tự nhiên
-    └── ui.rs             # Menu chọn chế độ/độ khó/phe, Hướng dẫn, HUD lượt chơi, màn hình kết thúc
+│   ├── board.rs          # Board state, place/undo moves, 4-direction win check, neighbor-count candidate generation
+│   └── bot.rs            # Difficulty-scaled AI bot (immediate win/block + alpha-beta search + heuristics)
+└── game/                 # Bevy ECS layer organized into standalone plugins
+    ├── mod.rs            # AppState (Menu / Playing / GameOver), ActiveGame, move history, Messages, GameUpdateSet
+    ├── board_view.rs     # 20x20 grid, A–T / 1–20 coordinates, X/O pieces, hover/ghost preview, last move, win line
+    ├── input.rs          # Pointer-to-cell mapping and shortcuts (R / U / Ctrl+Z / Esc)
+    ├── bot_system.rs     # Drives bot turns by difficulty with a natural delay
+    └── ui.rs             # Mode/difficulty/side menu, How to Play modal, HUD, and game-over banner
 ```
