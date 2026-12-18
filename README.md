@@ -17,7 +17,7 @@ cargo run    # Launch the game (initial Bevy compilation takes a few minutes)
   - 20x20 board with column labels `A–T` and row labels `1–20`; highlights the hovered cell (with a translucent preview piece), last move cell, and winning line upon completion.
   - **Realistic placement sound**: every placed piece (human or Bot) plays a procedurally synthesized stone-on-wood "clack" with subtle pitch/volume variation per move; X and O use darker/brighter variants.
 - **Rules**: Five in a row horizontally, vertically, or diagonally wins.
-- **AI Bot**: Three difficulty levels (1 / 2 / 4 ply lookahead) with immediate win/block detection, move ordering, and alpha-beta pruning, backed by a neighbor counter for fast candidate move generation.
+- **AI Bot**: Three difficulty levels (1 / 2 / 4 ply lookahead) with immediate win/block detection, move ordering, and alpha-beta pruning, backed by a neighbor counter for fast candidate move generation. Before each move, the Bot pauses for a short randomized thinking delay (scaled by difficulty) so its turns feel natural.
 
 ## Controls
 - **Left Click**: Place an X/O piece on an empty cell.
