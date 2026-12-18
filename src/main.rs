@@ -5,6 +5,7 @@ use bevy::prelude::*;
 use bevy::window::WindowResolution;
 
 use game::GameCorePlugin;
+use game::audio::GameAudioPlugin;
 use game::board_view::BoardPlugin;
 use game::bot_system::BotPlugin;
 use game::input::InputPlugin;
@@ -28,6 +29,7 @@ fn main() {
             InputPlugin,
             BotPlugin,
             UiPlugin,
+            GameAudioPlugin,
         ))
         .run();
 }

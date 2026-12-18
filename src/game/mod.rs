@@ -1,3 +1,4 @@
+pub mod audio;
 pub mod board_view;
 pub mod bot_system;
 pub mod input;
